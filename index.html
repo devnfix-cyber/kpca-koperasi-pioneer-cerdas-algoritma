@@ -315,6 +315,25 @@
       .dues-item .damount{ font-family:"Archivo",sans-serif; font-weight:900; font-size:1.55rem; line-height:1.2; margin:6px 0 2px; }
       .dues-item .dnote{ color:var(--ink-soft); font-size:.92rem; margin:0; }
 
+      /* Ekosistem Pi — Tabungan KPCA */
+      .analogy{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+      @media (max-width:680px){ .analogy{ grid-template-columns:1fr; } }
+      .analogy-item{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; }
+      .analogy-item .a-term{ display:flex; align-items:center; gap:10px; font-family:"Archivo",sans-serif; font-weight:800; font-size:1.02rem; }
+      .analogy-item .a-term .a-ic{ width:40px; height:40px; flex:none; border-radius:10px; background:var(--gold-tint); display:flex; align-items:center; justify-content:center; font-size:1.15rem; }
+      .analogy-item .a-eq{ margin:10px 0 4px; font-weight:800; color:var(--green); }
+      .analogy-item p{ margin:0; color:var(--ink-soft); font-size:.93rem; }
+      .ts-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+      @media (max-width:680px){ .ts-grid{ grid-template-columns:1fr; } }
+      .ts-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; }
+      .ts-label{ font-size:.72rem; font-weight:800; letter-spacing:.11em; text-transform:uppercase; }
+      .ts-label.bad{ color:var(--red); }
+      .ts-label.good{ color:var(--green); }
+      .ts-card p{ margin:4px 0 16px; color:var(--ink-soft); font-size:.95rem; }
+      .ts-card p:last-child{ margin-bottom:0; }
+      .steps.c3{ grid-template-columns:repeat(3,1fr); }
+      @media (max-width:960px){ .steps.c3{ grid-template-columns:1fr; } }
+
       /* Kontak */
       .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:22px; }
       @media (max-width:760px){ .contact-grid{ grid-template-columns:1fr; } }
@@ -469,6 +488,7 @@
           <a href="#kepemilikan" data-page-link="kepemilikan">Kepemilikan</a>
           <a href="#mart" data-page-link="mart">KPCA Mart</a>
           <a href="#simulasi" data-page-link="simulasi">Simulasi</a>
+          <a href="#ekosistem" data-page-link="ekosistem">Ekosistem Pi</a>
           <a href="#bergabung" data-page-link="bergabung">Bergabung</a>
           <a href="#kontak" data-page-link="kontak">Kontak</a>
         </nav>
@@ -547,7 +567,7 @@
             <button type="button" class="dash-card" data-page-link="simulasi"><span class="dc-icon">🧮</span><h3>Simulasi Tabungan</h3><p>Hitung target impian Anda: umrah, emas, DP rumah, atau DP mobil.</p><span class="dc-go">Buka Simulasi →</span></button>
             <button type="button" class="dash-card gold" data-page-link="bergabung"><span class="dc-icon">🤝</span><h3>Cara Bergabung</h3><p>Langkah jadi anggota dan rincian iuran pokok, wajib, dan sukarela.</p><span class="dc-go">Buka Halaman →</span></button>
             <button type="button" class="dash-card" data-page-link="kontak"><span class="dc-icon">📍</span><h3>Kontak &amp; Rekening</h3><p>Alamat kantor, telepon, email, peta, dan rekening resmi Bank Mandiri.</p><span class="dc-go">Buka Halaman →</span></button>
-            <button type="button" class="dash-card gold" data-page-link="tentang"><span class="dc-icon">🪙</span><h3>Ekosistem Pi Network</h3><p>Terhubung dengan komunitas PiONEer di kpca1942.pinet.com.</p><span class="dc-go">Lihat di Tentang →</span></button>
+            <button type="button" class="dash-card gold" data-page-link="ekosistem"><span class="dc-icon">🪙</span><h3>Ekosistem Pi Network</h3><p>Tabungan KPCA — saldo belanja di Marketplace KPCA, praktis dan lebih aman.</p><span class="dc-go">Buka Halaman →</span></button>
             <a class="dash-card" href="data:text/html;base64,PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9ImlkIj4KICA8aGVhZD4KICAgIDxtZXRhIGNoYXJzZXQ9InV0Zi04IiAvPgogICAgPG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCwgaW5pdGlhbC1zY2FsZT0xIiAvPgogICAgPHRpdGxlPlByb2ZpbCBLUENBIOKAlCBLb3BlcmFzaSBQaU9ORWVyIENlcmRhcyBBbGdvcml0bWE8L3RpdGxlPgogICAgPHN0eWxlPgogICAgICAqIHsgYm94LXNpemluZzogYm9yZGVyLWJveDsgfQogICAgICBib2R5IHsgbWFyZ2luOiAwOyBmb250LWZhbWlseTogIlNlZ29lIFVJIiwgc3lzdGVtLXVpLCBBcmlhbCwgc2Fucy1zZXJpZjsgY29sb3I6ICMxYzI0MjA7IGJhY2tncm91bmQ6ICNmM2YwZTg7IGxpbmUtaGVpZ2h0OiAxLjY7IH0KICAgICAgLnNoZWV0IHsgbWF4LXdpZHRoOiA4MjBweDsgbWFyZ2luOiAyOHB4IGF1dG87IGJhY2tncm91bmQ6ICNmZmY7IHBhZGRpbmc6IDQ4cHggNTJweDsgYm9yZGVyLXRvcDogOHB4IHNvbGlkICMwZTU5NDE7IGJveC1zaGFkb3c6IDAgOHB4IDMwcHggcmdiYSgyMCw0MCwzMCwuMTIpOyB9CiAgICAgIGhlYWRlciB7IGRpc3BsYXk6IGZsZXg7IGdhcDogMjJweDsgYWxpZ24taXRlbXM6IGNlbnRlcjsgYm9yZGVyLWJvdHRvbTogMnB4IHNvbGlkICNlMmRlZDI7IHBhZGRpbmctYm90dG9tOiAyMnB4OyB9CiAgICAgIGhlYWRlciBpbWcgeyB3aWR0aDogOTJweDsgaGVpZ2h0OiBhdXRvOyBib3JkZXItcmFkaXVzOiA4cHg7IH0KICAgICAgaDEgeyBmb250LXNpemU6IDEuNTVyZW07IG1hcmdpbjogMCAwIDJweDsgY29sb3I6ICMwOTNkMmM7IGxpbmUtaGVpZ2h0OiAxLjI1OyB9CiAgICAgIC5zdWIgeyBtYXJnaW46IDA7IGNvbG9yOiAjNGM1YTUyOyBmb250LXdlaWdodDogNjAwOyB9CiAgICAgIGgyIHsgZm9udC1zaXplOiAxLjA4cmVtOyBjb2xvcjogIzBlNTk0MTsgbWFyZ2luOiAyOHB4IDAgOHB4OyBib3JkZXItYm90dG9tOiAxcHggc29saWQgI2UyZGVkMjsgcGFkZGluZy1ib3R0b206IDVweDsgfQogICAgICBwIHsgbWFyZ2luOiA2cHggMDsgfQogICAgICB0YWJsZSB7IHdpZHRoOiAxMDAlOyBib3JkZXItY29sbGFwc2U6IGNvbGxhcHNlOyBtYXJnaW4tdG9wOiA2cHg7IH0KICAgICAgdGQgeyBwYWRkaW5nOiA3cHggMTBweDsgdmVydGljYWwtYWxpZ246IHRvcDsgYm9yZGVyLWJvdHRvbTogMXB4IHNvbGlkICNlZWU5ZGI7IH0KICAgICAgdGQuayB7IHdpZHRoOiAxNzBweDsgZm9udC13ZWlnaHQ6IDcwMDsgY29sb3I6ICM0YzVhNTI7IH0KICAgICAgdWwgeyBtYXJnaW46IDZweCAwOyBwYWRkaW5nLWxlZnQ6IDIwcHg7IH0KICAgICAgbGkgeyBtYXJnaW4tYm90dG9tOiA0cHg7IH0KICAgICAgZm9vdGVyIHsgbWFyZ2luLXRvcDogMzRweDsgYm9yZGVyLXRvcDogMnB4IHNvbGlkICNlMmRlZDI7IHBhZGRpbmctdG9wOiAxNHB4OyBjb2xvcjogIzRjNWE1MjsgZm9udC1zaXplOiAuOXJlbTsgfQogICAgICBAbWVkaWEgcHJpbnQgeyBib2R5IHsgYmFja2dyb3VuZDogI2ZmZjsgfSAuc2hlZXQgeyBib3gtc2hhZG93OiBub25lOyBtYXJnaW46IDA7IG1heC13aWR0aDogbm9uZTsgfSB9CiAgICAgIEBtZWRpYSAobWF4LXdpZHRoOiA2MDBweCkgeyAuc2hlZXQgeyBwYWRkaW5nOiAyOHB4IDIycHg7IH0gaGVhZGVyIHsgZmxleC1kaXJlY3Rpb246IGNvbHVtbjsgdGV4dC1hbGlnbjogY2VudGVyOyB9IHRkLmsgeyB3aWR0aDogMTIwcHg7IH0gfQogICAgPC9zdHlsZT4KICA8L2hlYWQ+CiAgPGJvZHk+CiAgICA8ZGl2IGNsYXNzPSJzaGVldCI+CiAgICAgIDxoZWFkZXI+CiAgICAgICAgPGltZyBzcmM9ImxvZ28ta3BjYS5wbmciIGFsdD0iTG9nbyBLUENBIiAvPgogICAgICAgIDxkaXY+CiAgICAgICAgICA8aDE+S29wZXJhc2kgUGlPTkVlciBDZXJkYXMgQWxnb3JpdG1hIChLUENBKTwvaDE+CiAgICAgICAgICA8cCBjbGFzcz0ic3ViIj5Eb2t1bWVuIFByb2ZpbCBLb3BlcmFzaTwvcD4KICAgICAgICA8L2Rpdj4KICAgICAgPC9oZWFkZXI+CgogICAgICA8aDI+SWRlbnRpdGFzICZhbXA7IExlZ2FsaXRhczwvaDI+CiAgICAgIDx0YWJsZT4KICAgICAgICA8dHI+PHRkIGNsYXNzPSJrIj5OYW1hIEtvcGVyYXNpPC90ZD48dGQ+S29wZXJhc2kgUGlPTkVlciBDZXJkYXMgQWxnb3JpdG1hIChLUENBKTwvdGQ+PC90cj4KICAgICAgICA8dHI+PHRkIGNsYXNzPSJrIj5KZW5pcyBLb3BlcmFzaTwvdGQ+PHRkPktvcGVyYXNpIFByb2R1c2VuPC90ZD48L3RyPgogICAgICAgIDx0cj48dGQgY2xhc3M9ImsiPlN0YXR1czwvdGQ+PHRkPlJlc21pIGRhbiBsZWdhbCBzZWphayBEZXNlbWJlciAyMDI0PC90ZD48L3RyPgogICAgICAgIDx0cj48dGQgY2xhc3M9ImsiPkJhZGFuIEh1a3VtPC90ZD48dGQ+S2VwdXR1c2FuIE1lbnRlcmkgSHVrdW0gUkkgTm9tb3IgQUhVLTAwMDQ4NTcuQUguMDEuMjkuVEFIVU4gMjAyNCDigJQgZGl0ZXRhcGthbiBkaSBKYWthcnRhLCAxMiBEZXNlbWJlciAyMDI0PC90ZD48L3RyPgogICAgICAgIDx0cj48dGQgY2xhc3M9ImsiPkFrdGEgUGVuZGlyaWFuPC90ZD48dGQ+QWt0YSBOb21vciA1MyB0YW5nZ2FsIDExIERlc2VtYmVyIDIwMjQsIE5vdGFyaXMgU1VSSkFESSBTLkguLCBNLktuLiwgTS5NLiwgTS5ILjwvdGQ+PC90cj4KICAgICAgICA8dHI+PHRkIGNsYXNzPSJrIj5OSUI8L3RkPjx0ZD4xNjEyMjQwMDcxOTU2IOKAlCBkaXRlcmJpdGthbiBkaSBKYWthcnRhLCAxNiBEZXNlbWJlciAyMDI0IMK3IFNrYWxhIFVzYWhhIE1pa3JvIMK3IFBNRE48L3RkPjwvdHI+CiAgICAgICAgPHRyPjx0ZCBjbGFzcz0iayI+TlBXUDwvdGQ+PHRkPjI4LjY5My4yMTguMS0wMDkuMDAwIMK3IE5QV1AxNjogMDI4NiA5MzIxIDgxMDAgOTAwMCDigJQgdGVyZGFmdGFyIDE0IERlc2VtYmVyIDIwMjQsIEtQUCBQcmF0YW1hIEpha2FydGEgUGFzYXIgUmVibzwvdGQ+PC90cj4KICAgICAgICA8dHI+PHRkIGNsYXNzPSJrIj5LYW50b3IgUHVzYXQ8L3RkPjx0ZD5XaXNtYSBNYXRvJ2EsIEpsLiBNb2guIEthaGZpIEkgTm8uIDU4LCBDaXBlZGFrLCBKYWdha2Fyc2EsIEpha2FydGEgU2VsYXRhbiDigJQgMTI2MzA8L3RkPjwvdHI+CiAgICAgICAgPHRyPjx0ZCBjbGFzcz0iayI+QWxhbWF0IFRlcmRhZnRhciBOUFdQPC90ZD48dGQ+SmwuIFJ1a3VuIE5vLiA2MSBSVC4gMDA1IFJXLiAwMDIsIFNldHUsIENpcGF5dW5nLCBKYWthcnRhIFRpbXVyPC90ZD48L3RyPgogICAgICAgIDx0cj48dGQgY2xhc3M9ImsiPlRlbGVwb248L3RkPjx0ZD4wODIyOTkxOTMwNDU8L3RkPjwvdHI+CiAgICAgICAgPHRyPjx0ZCBjbGFzcz0iayI+RW1haWw8L3RkPjx0ZD5rb3BlcmFzaXBpb25lZXJjZXJkYXNhbGdvcml0bWFAZ21haWwuY29tPC90ZD48L3RyPgogICAgICAgIDx0cj48dGQgY2xhc3M9ImsiPlJla2VuaW5nIEJhbms8L3RkPjx0ZD5CYW5rIE1hbmRpcmkgMTI2MDAxNDQ0ODM3NiBhLm4uIEtPUEVSQVNJIFBJT05FRVIgQ0VSREFTIEFMR09SSVRNQSAoS1BDQSk8L3RkPjwvdHI+CiAgICAgICAgPHRyPjx0ZCBjbGFzcz0iayI+U2l0dXMgS29tdW5pdGFzPC90ZD48dGQ+aHR0cHM6Ly9rcGNhMTk0Mi5waW5ldC5jb208L3RkPjwvdHI+CiAgICAgIDwvdGFibGU+CgogICAgICA8aDI+UmluY2lhbiBLZXdhamliYW4gQW5nZ290YTwvaDI+CiAgICAgIDx0YWJsZT4KICAgICAgICA8dHI+PHRkIGNsYXNzPSJrIj5JdXJhbiBQb2tvazwvdGQ+PHRkPlJwIDIwMC4wMDAg4oCUIGRpYmF5YXIgc2VrYWxpIHNhYXQgbWVuamFkaSBhbmdnb3RhPC90ZD48L3RyPgogICAgICAgIDx0cj48dGQgY2xhc3M9ImsiPkl1cmFuIFdhamliPC90ZD48dGQ+UnAgNTAuMDAwIHBlciBidWxhbjwvdGQ+PC90cj4KICAgICAgICA8dHI+PHRkIGNsYXNzPSJrIj5JdXJhbiBTdWthcmVsYTwvdGQ+PHRkPlRpZGFrIGRpaGFydXNrYW48L3RkPjwvdHI+CiAgICAgIDwvdGFibGU+CgogICAgICA8aDI+VGVudGFuZyBLUENBPC9oMj4KICAgICAgPHA+S1BDQSBhZGFsYWggS29wZXJhc2kgUHJvZHVzZW4geWFuZyByZXNtaSBkYW4gbGVnYWwgc2VqYWsgYnVsYW4gRGVzZW1iZXIgMjAyNC4gS1BDQSBtZW5naGltcHVuIGtla3VhdGFuIGVrb25vbWkgcGFyYSBhbmdnb3RhbnlhIOKAlCBwYXJhIFBpT05FZXIg4oCUIGRhbiBtZW5nZWxvbGFueWEgc2VjYXJhIGNlcmRhcyBkYW4gZ290b25nIHJveW9uZyB1bnR1ayBtZW1idWthIGFrc2VzIHBhZGEgcGVyamFsYW5hbiBpYmFkYWgsIGtlcGVtaWxpa2FuIGFzZXQsIGRhbiBrZWJ1dHVoYW4gaGlkdXAgc2VoYXJpLWhhcmkuPC9wPgoKICAgICAgPGgyPlJlbmNhbmEgJmFtcDsgQmlkYW5nIFVzYWhhPC9oMj4KICAgICAgPHA+PHN0cm9uZz4xLiBXaXNhdGEgUmVsaWdpPC9zdHJvbmc+PC9wPgogICAgICA8dWw+CiAgICAgICAgPGxpPlVtcmFoIGRhbiBIYWppPC9saT4KICAgICAgICA8bGk+VG91ciBJc2xhbWkgc2VydGEgSG9seWxhbmQ8L2xpPgogICAgICA8L3VsPgogICAgICA8cD48c3Ryb25nPjIuIEtlcGVtaWxpa2FuIEFzZXQgQW5nZ290YTwvc3Ryb25nPjwvcD4KICAgICAgPHVsPgogICAgICAgIDxsaT5Nb2JpbCDigJQgc2VnYWxhIHRpcGUgZGFuIG1lcmVrPC9saT4KICAgICAgICA8bGk+UnVtYWgg4oCUIHRpcGUgbWVuZW5nYWggZGFuIGF0YXM8L2xpPgogICAgICAgIDxsaT5FbWFzIGJhdGFuZ2FuPC9saT4KICAgICAgPC91bD4KICAgICAgPHA+PHN0cm9uZz4zLiBLUENBIE1hcnQ8L3N0cm9uZz48L3A+CiAgICAgIDx1bD4KICAgICAgICA8bGk+VG9rbyBtaWxpayBLUENBIHlhbmcgbWVuanVhbCBiYXJhbmcga2VidXR1aGFuIHByaW1lciBkYW4gc2VrdW5kZXIsIHNlcGVydGkgc2VtYmlsYW4gYmFoYW4gcG9rb2sgKHNlbWJha28pIGRhbiBrZWJ1dHVoYW4gc2VoYXJpLWhhcmkgbGFpbm55YS48L2xpPgogICAgICA8L3VsPgoKICAgICAgPGZvb3Rlcj4KICAgICAgICBLUENBIOKAlCBLb3BlcmFzaSBQaU9ORWVyIENlcmRhcyBBbGdvcml0bWEgwrcgV2lzbWEgTWF0bydhLCBKbC4gTW9oLiBLYWhmaSBJIE5vLiA1OCwgQ2lwZWRhaywgSmFnYWthcnNhLCBKYWthcnRhIFNlbGF0YW4g4oCUIDEyNjMwIMK3IGtwY2ExOTQyLnBpbmV0LmNvbQogICAgICA8L2Zvb3Rlcj4KICAgIDwvZGl2PgogIDwvYm9keT4KPC9odG1sPgo=" download="Profil-KPCA.html" style="text-decoration:none"><span class="dc-icon">📄</span><h3>Dokumen Profil</h3><p>Unduh dokumen profil resmi KPCA untuk dibagikan atau dicetak.</p><span class="dc-go">Unduh Dokumen ↓</span></a>
           </div>
           <div style="background:var(--green-deep);color:#eef4ef;border-radius:16px;padding:24px;margin-top:22px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between">
@@ -858,6 +878,114 @@
       <div class="wrap" style="padding-bottom:48px"><button type="button" class="btn" data-page-link="kontak">Lihat Kontak &amp; Rekening Resmi →</button></div>
       </div><!-- /page-bergabung -->
 
+      <!-- ============ PAGE: EKOSISTEM PI NETWORK ============ -->
+      <div class="page-view" id="page-ekosistem" data-page="ekosistem">
+      <div class="wrap page-head"><div class="page-head-inner"><button type="button" class="back-btn" data-page-link="dashboard">← Kembali ke Dashboard</button><span class="tag" style="margin:0">Halaman · Ekosistem Pi Network</span></div></div>
+      <!-- EKOSISTEM PI NETWORK -->
+      <section id="ekosistem" style="padding-top:28px">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="tag">Ekosistem Pi Network</span>
+            <h2>Tabungan KPCA</h2>
+            <p>KPCA terhubung dengan ekosistem Pi Network melalui <a href="https://kpca1942.pinet.com" target="_blank" rel="noopener">kpca1942.pinet.com</a>. Di dalam ekosistem ini, KPCA menghadirkan <strong>Tabungan KPCA</strong> — saldo Pi yang disimpan anggota di koperasi dan siap dipakai berbelanja di Marketplace KPCA.</p>
+          </div>
+
+          <h3 style="font-family:'Archivo',sans-serif; font-size:1.2rem; margin:0 0 6px">Cara Mudah Memahaminya</h3>
+          <p style="color:var(--ink-soft); margin:0 0 18px; max-width:44rem">Bayangkan ekosistem KPCA seperti berbelanja di marketplace yang sudah Anda kenal. Setiap bagiannya punya peran yang mirip:</p>
+          <div class="analogy">
+            <div class="analogy-item">
+              <div class="a-term"><span class="a-ic">👛</span>Wallet Pioneer</div>
+              <div class="a-eq">≈ Rekening pribadi Anda</div>
+              <p>Tempat Pi milik Anda tersimpan — seperti rekening tabungan pribadi di bank, yang frasa sandinya hanya Anda yang pegang.</p>
+            </div>
+            <div class="analogy-item">
+              <div class="a-term"><span class="a-ic">🏢</span>SDK Wallet KPCA</div>
+              <div class="a-eq">≈ Rekening perusahaan</div>
+              <p>Wallet resmi koperasi yang menampung dan mengelola dana ekosistem KPCA, termasuk saldo Tabungan KPCA para anggota.</p>
+            </div>
+            <div class="analogy-item">
+              <div class="a-term"><span class="a-ic">🛍️</span>KPCA</div>
+              <div class="a-eq">≈ Marketplace seperti Shopee</div>
+              <p>Koperasi PiONEer Cerdas Algoritma adalah platformnya — tempat para Pioneer berbelanja dan bertransaksi, seperti Shopee bagi para penggunanya.</p>
+            </div>
+            <div class="analogy-item">
+              <div class="a-term"><span class="a-ic">🪙</span>Tabungan KPCA</div>
+              <div class="a-eq">≈ ShopeePay-nya KPCA</div>
+              <p>Saldo yang Anda isi dari Wallet Pi. Begitu menabung, saldo Tabungan KPCA bisa langsung digunakan untuk berbelanja di Marketplace KPCA.</p>
+            </div>
+          </div>
+
+          <h3 style="font-family:'Archivo',sans-serif; font-size:1.2rem; margin:38px 0 18px">Fungsi &amp; Manfaat Tabungan KPCA</h3>
+          <ol class="steps c3">
+            <li>
+              <div class="num">1</div>
+              <h3>Belanja Praktis, Tanpa Frasa Sandi</h3>
+              <p>Saldo tabungan langsung terpotong saat Anda berbelanja — tidak perlu membuka Wallet Pi dan memasukkan frasa sandi untuk setiap transaksi.</p>
+            </li>
+            <li>
+              <div class="num">2</div>
+              <h3>Titipan Pencairan di KPCA</h3>
+              <p>Pi dapat dititipkan sebagai tabungan untuk pencairan melalui KPCA pada saat Open DApps, ketika Pi Coin memiliki nilai yang tinggi.</p>
+            </li>
+            <li>
+              <div class="num">3</div>
+              <h3>Perlindungan dari Pencurian</h3>
+              <p>Pi yang ditabung tidak lagi seluruhnya berada di wallet, sehingga risiko kehilangan koin jauh berkurang apabila Pioneer tanpa sengaja mengeklik tautan sembarangan.</p>
+            </li>
+          </ol>
+
+          <div class="dues">
+            <div class="dues-head">
+              <h3>Sistem Tabungan KPCA</h3>
+              <p>Ketentuannya sederhana dan transparan — hanya ada dua jenis biaya, dan penarikan selalu bebas potongan:</p>
+            </div>
+            <div class="dues-list">
+              <div class="dues-item">
+                <div class="dname">1 · Aktivasi Tabungan</div>
+                <div class="damount">2 π</div>
+                <p class="dnote">Dibayar satu kali saat membuka Tabungan KPCA.</p>
+              </div>
+              <div class="dues-item">
+                <div class="dname">2 · Biaya Administrasi</div>
+                <div class="damount">1 π</div>
+                <p class="dnote">Dipotong dari setiap transaksi pengisian saldo tabungan Pi.</p>
+              </div>
+              <div class="dues-item">
+                <div class="dname">3 · Penarikan Saldo</div>
+                <div class="damount">Tanpa Potongan</div>
+                <p class="dnote">Tabungan dapat diambil kembali kapan saja — utuh, tanpa potongan apa pun.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="font-family:'Archivo',sans-serif; font-size:1.2rem; margin:38px 0 6px">Hal yang Perlu Diantisipasi — dan Solusinya</h3>
+          <p style="color:var(--ink-soft); margin:0 0 18px; max-width:44rem">Setiap program baru punya tantangan. KPCA menyiapkannya sejak awal, lengkap dengan jalan keluarnya:</p>
+          <div class="ts-grid">
+            <div class="ts-card">
+              <div class="ts-label bad">Tantangan</div>
+              <p>Skema tabungan yang baru bisa menimbulkan opini negatif dari sebagian member KPCA (Pioneer) yang belum memahami maksud dan manfaatnya.</p>
+              <div class="ts-label good">Solusi</div>
+              <p>Para General Manager berperan aktif menjelaskan keuntungan-keuntungan menabung di KPCA, agar anggota memahami manfaatnya sebelum menilai.</p>
+            </div>
+            <div class="ts-card">
+              <div class="ts-label bad">Tantangan</div>
+              <p>Member yang belum KYC dan belum migrasi akan sulit menabung, karena Pi mereka belum tersedia di Wallet Pi.</p>
+              <div class="ts-label good">Solusi</div>
+              <p>General Manager dapat membantu para Pioneer membeli Pi Coin untuk ditabung di KPCA, sambil menunggu proses KYC dan migrasi mereka selesai.</p>
+            </div>
+          </div>
+
+          <div style="background:var(--green-deep);color:#eef4ef;border-radius:16px;padding:24px;margin-top:26px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+            <div>
+              <h3 style="margin:0 0 6px;font-family:Archivo,sans-serif;color:#fff">Keuntungan bagi KPCA</h3>
+              <p style="margin:0;color:#bcd4c5;max-width:36rem">Biaya aktivasi tabungan (2 π) dan biaya administrasi pengisian saldo (1 π) menjadi saldo kas KPCA — dana yang memperkuat koperasi untuk melayani dan mensejahterakan anggotanya.</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn gold" href="https://kpca1942.pinet.com" target="_blank" rel="noopener">Kunjungi kpca1942.pinet.com</a><button type="button" class="btn ghost" data-page-link="bergabung" style="color:#fff;border-color:rgba(255,255,255,.4)">Cara Bergabung</button></div>
+          </div>
+        </div>
+      </section>
+      </div><!-- /page-ekosistem -->
+
       <!-- ============ PAGE: KONTAK ============ -->
       <div class="page-view" id="page-kontak" data-page="kontak">
       <div class="wrap page-head"><div class="page-head-inner"><button type="button" class="back-btn" data-page-link="dashboard">← Kembali ke Dashboard</button><span class="tag" style="margin:0">Halaman · Kontak</span></div></div>
@@ -933,8 +1061,8 @@
 
     <script>
       (function(){
-        var mapHash={ '':'dashboard','dashboard':'dashboard','atas':'dashboard','tentang':'tentang','wisata-religi':'wisata','wisata':'wisata','program':'wisata','kepemilikan':'kepemilikan','mart':'mart','simulasi':'simulasi','bergabung':'bergabung','kontak':'kontak' };
-        var mapId={ 'dashboard':'page-dashboard','tentang':'page-tentang','wisata':'page-wisata','kepemilikan':'page-kepemilikan','mart':'page-mart','simulasi':'page-simulasi','bergabung':'page-bergabung','kontak':'page-kontak' };
+        var mapHash={ '':'dashboard','dashboard':'dashboard','atas':'dashboard','tentang':'tentang','wisata-religi':'wisata','wisata':'wisata','program':'wisata','kepemilikan':'kepemilikan','mart':'mart','simulasi':'simulasi','ekosistem':'ekosistem','pi-network':'ekosistem','bergabung':'bergabung','kontak':'kontak' };
+        var mapId={ 'dashboard':'page-dashboard','tentang':'page-tentang','wisata':'page-wisata','kepemilikan':'page-kepemilikan','mart':'page-mart','simulasi':'page-simulasi','ekosistem':'page-ekosistem','bergabung':'page-bergabung','kontak':'page-kontak' };
         function showPage(page, push){
           if(!mapId[page]) page='dashboard';
           document.querySelectorAll('.page-view').forEach(function(v){ v.classList.toggle('active', v.getAttribute('data-page')===page); });
@@ -951,7 +1079,7 @@
             var hash = page==='wisata' ? 'wisata-religi' : page;
             try{ history.replaceState(null,'','#'+hash); }catch(e){}
           }
-          var titles={dashboard:'KPCA — Dashboard',tentang:'KPCA — Tentang',wisata:'KPCA — Wisata Religi',kepemilikan:'KPCA — Kepemilikan Aset',mart:'KPCA — KPCA Mart',simulasi:'KPCA — Simulasi Tabungan',bergabung:'KPCA — Cara Bergabung',kontak:'KPCA — Kontak'};
+          var titles={dashboard:'KPCA — Dashboard',tentang:'KPCA — Tentang',wisata:'KPCA — Wisata Religi',kepemilikan:'KPCA — Kepemilikan Aset',mart:'KPCA — KPCA Mart',simulasi:'KPCA — Simulasi Tabungan',ekosistem:'KPCA — Ekosistem Pi Network & Tabungan KPCA',bergabung:'KPCA — Cara Bergabung',kontak:'KPCA — Kontak'};
           document.title = titles[page] || 'KPCA — Koperasi PiONEer Cerdas Algoritma';
         }
         window.__kpcaShowPage = showPage;
@@ -1122,6 +1250,8 @@
         reveal(document.querySelectorAll('.calc'), '', 0);
         reveal(document.querySelectorAll('.steps li'), '', 0.1);
         reveal(document.querySelectorAll('.dues'), '', 0);
+        reveal(document.querySelectorAll('.analogy-item'), '', 0.1);
+        reveal(document.querySelectorAll('.ts-card'), '', 0.12);
         reveal(document.querySelectorAll('.contact-card'), '', 0.12);
 
         /* ---------- Angka hitung naik (count-up) ---------- */
