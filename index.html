@@ -51,6 +51,7 @@
       html{ scroll-behavior:smooth; }
       body{
         margin:0; background:var(--bg); color:var(--ink);
+        overflow-x:clip;
         font-family:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
         line-height:1.65; font-size:16.5px;
         -webkit-font-smoothing:antialiased;
@@ -149,14 +150,31 @@
       .hero p.lede{ font-size:1.08rem; color:#c9dcd1; max-width:34rem; margin:0 0 26px; }
       .hero-cta{ display:flex; gap:12px; flex-wrap:wrap; }
       .hero-facts{ display:flex; gap:28px; flex-wrap:wrap; margin-top:34px; }
+      .hero-facts div{ min-width:0; }
       .hero-facts div b{ display:block; font-family:"Archivo",sans-serif; font-size:1.3rem; font-weight:800; color:#fff; }
-      .hero-facts div span{ font-size:.85rem; color:#b9cfc1; }
-      .hero-logo{ justify-self:center; padding:6px; max-width:290px; }
+      .hero-facts div span{ font-size:.85rem; color:#b9cfc1; overflow-wrap:break-word; }
+      .hero-logo{ justify-self:center; margin:0; padding:6px; max-width:290px; width:100%; text-align:center; }
       .hero-logo img{ width:100%; height:auto; filter:drop-shadow(0 22px 34px rgba(0,0,0,.45)); }
       .hero-logo figcaption{ text-align:center; color:#c9d4cc; font-size:.8rem; font-weight:600; padding-top:10px; }
       @media (max-width:860px){
-        .hero-inner{ grid-template-columns:1fr; padding:44px 0 40px; }
-        .hero-logo{ max-width:210px; }
+        .hero-inner{ grid-template-columns:1fr; gap:30px; padding:42px 0 38px; }
+        .hero-facts{
+          display:grid; grid-template-columns:1fr 1fr; gap:18px 22px;
+          margin-top:28px; padding-top:22px;
+          border-top:1px solid rgba(255,255,255,.16);
+        }
+        .hero-facts div:last-child{ grid-column:1 / -1; }
+        .hero-facts div b{ font-size:1.18rem; }
+        .hero-logo{ max-width:200px; margin:0 auto; }
+      }
+      @media (max-width:520px){
+        .hero .legal{ font-size:.74rem; letter-spacing:.04em; line-height:1.45; }
+        .hero p.lede{ font-size:1rem; }
+      }
+      @media (max-width:400px){
+        .hero-facts{ grid-template-columns:1fr; gap:14px; }
+        .hero-facts div:last-child{ grid-column:auto; }
+        .hero-logo{ max-width:180px; }
       }
 
       /* ---------- Sections ---------- */
