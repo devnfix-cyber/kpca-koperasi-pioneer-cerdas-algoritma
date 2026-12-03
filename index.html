@@ -123,8 +123,8 @@
         nav.links{ order:3; width:100%; overflow-x:auto; flex-wrap:nowrap; padding:6px 0 2px; margin-left:0; }
         nav.links a{ white-space:nowrap; flex:none; }
         .bottom-nav{ display:grid; grid-template-columns:repeat(5,1fr); position:fixed; left:0; right:0; bottom:0; z-index:80; background:var(--surface); border-top:1px solid var(--line); padding:6px 4px calc(6px + env(safe-area-inset-bottom)); box-shadow:0 -6px 20px rgba(0,0,0,.08); }
-        .bottom-nav button{ background:none; border:0; font-family:inherit; font-size:.68rem; font-weight:700; color:var(--ink-soft); display:flex; flex-direction:column; align-items:center; gap:2px; padding:6px 2px; border-radius:10px; cursor:pointer; }
-        .bottom-nav button span{ font-size:1.15rem; line-height:1; }
+        .bottom-nav button, .bottom-nav a{ background:none; border:0; font-family:inherit; font-size:.68rem; font-weight:700; color:var(--ink-soft); display:flex; flex-direction:column; align-items:center; gap:2px; padding:6px 2px; border-radius:10px; cursor:pointer; text-decoration:none; }
+        .bottom-nav button span, .bottom-nav a span{ font-size:1.15rem; line-height:1; }
         .bottom-nav button.active-page{ color:var(--green); background:var(--green-tint); }
         body{ padding-bottom:72px; }
         .to-top{ bottom:86px !important; }
@@ -486,7 +486,7 @@
           <a href="#tentang" data-page-link="tentang">Tentang</a>
           <a href="#wisata-religi" data-page-link="wisata">Wisata Religi</a>
           <a href="#kepemilikan" data-page-link="kepemilikan">Kepemilikan</a>
-          <a href="#mart" data-page-link="mart">KPCA Mart</a>
+          <a href="https://kpca-mart.vercel.app/" target="_blank" rel="noopener">KPCA Mart ↗</a>
           <a href="#simulasi" data-page-link="simulasi">Simulasi</a>
           <a href="#ekosistem" data-page-link="ekosistem">Ekosistem Pi</a>
           <a href="#bergabung" data-page-link="bergabung">Bergabung</a>
@@ -563,7 +563,7 @@
             <button type="button" class="dash-card" data-page-link="tentang"><span class="dc-icon">🏛️</span><h3>Tentang KPCA</h3><p>Profil, legalitas AHU, NIB, NPWP, akta pendirian, dan prinsip koperasi.</p><span class="dc-go">Buka Halaman →</span></button>
             <button type="button" class="dash-card gold" data-page-link="wisata"><span class="dc-icon">🕋</span><h3>Wisata Religi</h3><p>Program Haji &amp; Umrah, wisata religi &amp; Holyland untuk anggota dan keluarga.</p><span class="dc-go">Buka Halaman →</span></button>
             <button type="button" class="dash-card" data-page-link="kepemilikan"><span class="dc-icon">🏠</span><h3>Kepemilikan Aset</h3><p>Fasilitasi kepemilikan mobil, rumah, dan emas batangan lewat koperasi.</p><span class="dc-go">Buka Halaman →</span></button>
-            <button type="button" class="dash-card gold" data-page-link="mart"><span class="dc-icon">🛒</span><h3>KPCA Mart</h3><p>Toko milik koperasi — sembako dan kebutuhan harian anggota.</p><span class="dc-go">Buka Halaman →</span></button>
+            <a class="dash-card gold" href="https://kpca-mart.vercel.app/" target="_blank" rel="noopener" style="text-decoration:none"><span class="dc-icon">🛒</span><h3>KPCA Mart</h3><p>Toko milik koperasi — sembako dan kebutuhan harian anggota. Belanja online di web KPCA Mart.</p><span class="dc-go">Buka KPCA Mart ↗</span></a>
             <button type="button" class="dash-card" data-page-link="simulasi"><span class="dc-icon">🧮</span><h3>Simulasi Tabungan</h3><p>Hitung target impian Anda: umrah, emas, DP rumah, atau DP mobil.</p><span class="dc-go">Buka Simulasi →</span></button>
             <button type="button" class="dash-card gold" data-page-link="bergabung"><span class="dc-icon">🤝</span><h3>Cara Bergabung</h3><p>Langkah jadi anggota dan rincian iuran pokok, wajib, dan sukarela.</p><span class="dc-go">Buka Halaman →</span></button>
             <button type="button" class="dash-card" data-page-link="kontak"><span class="dc-icon">📍</span><h3>Kontak &amp; Rekening</h3><p>Alamat kantor, telepon, email, peta, dan rekening resmi Bank Mandiri.</p><span class="dc-go">Buka Halaman →</span></button>
@@ -761,6 +761,10 @@
                 <span>Jagung</span><span>Garam Beryodium</span><span>Gas Elpiji</span>
               </div>
               <p style="margin-top:18px; color:var(--ink-soft)">…dan lain-lain: kebutuhan dapur, kebersihan, serta perlengkapan rumah tangga sehari-hari.</p>
+              <div style="margin-top:22px; display:flex; gap:10px; flex-wrap:wrap">
+                <a class="btn gold" href="https://kpca-mart.vercel.app/" target="_blank" rel="noopener">Belanja di KPCA Mart Online ↗</a>
+              </div>
+              <p style="margin-top:10px; font-size:.9rem; color:var(--ink-soft)">Web KPCA Mart terbuka di tab baru — lihat katalog, paket hemat, dan keranjang belanja di sana.</p>
             </div>
           </div>
         </div>
@@ -1043,7 +1047,7 @@
       <button type="button" data-page-link="dashboard" class="active-page"><span>🏠</span>Dashboard</button>
       <button type="button" data-page-link="wisata"><span>🕋</span>Wisata</button>
       <button type="button" data-page-link="kepemilikan"><span>🏠</span>Aset</button>
-      <button type="button" data-page-link="mart"><span>🛒</span>Mart</button>
+      <a href="https://kpca-mart.vercel.app/" target="_blank" rel="noopener"><span>🛒</span>Mart ↗</a>
       <button type="button" data-page-link="bergabung"><span>🤝</span>Bergabung</button>
     </nav>
 
